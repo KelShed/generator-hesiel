@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator hesiel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cherry+Bomb+One&display=swap" rel="stylesheet">
+</head>
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(135deg, #f5f7fa, #6c94d5);
+            height: 100vh;
+            margin: 0;
+        }
+
+        .generator {
+            width: auto;
+            display: flex;
+            font-family: 'Cherry+Bomb+One', cursive;
+            flex-direction: column;
+            align-items: center;
+
+        }
+
+        .ramecek {
+            box-sizing: border-box;
+            border: 2px solid #2f3a4a;
+            border-radius: 20px;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.35);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+            margin-top: 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        input[type="text"] {
+            width: auto;
+            max-width: 500px;
+            box-sizing: border-box;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        input[type="number"] {
+            width: auto;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 16px;
+        }
+
+        .options {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+        }
+
+        button:hover {
+            background-color: rgb(95, 166, 229);
+        }
+
+    </style>
+
+    <script>
+        function generatePassword() {
+            const length = Number(document.getElementById("dlzka").value);
+
+            const lower = "abcdefghijklmnopqrstuvwxyz";
+            const upper = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            const numbers = "0123456789";
+            const symbols = "!@#$%^&*()_+~`|}{[]:;?><,./-=";
+            let characters = "";
+            if (document.getElementById("lower").checked) characters += lower;
+            if (document.getElementById("upper").checked) characters += upper;  
+            if (document.getElementById("numbers").checked) characters += numbers;
+            if (document.getElementById("symbols").checked) characters += symbols;
+            if (characters.length === 0) {
+                alert("VYBER ASPON JEDNU KATEGORIU ZNAKOV BOHA!");
+                return;
+            }
+
+            let password = "";
+            for (let i = 0; i < length; i++) {
+                password += characters.charAt(Math.floor(Math.random() * characters.length));
+            }
+            document.getElementById("output").value = password;
+        }
+        
+        function copyPassword() {
+            const output = document.getElementById("output");
+            output.select();
+            output.setSelectionRange(0, 99999);
+            document.execCommand("copy");
+            alert("Heslo bolo skopírované do schránky BOHA!");
+        }
+
+    </script>
+
+<body>
+    <div class="ramecek">
+        <div class="generator">
+            <h1>Generátor hesiel</h1>
+            <label>Dĺžka hesla:</label>
+            <input type="number" id="dlzka" value="6" min="4" max="20">        
+        </div>
+        
+        <div class="options">
+            <label><input type="checkbox" id="lower" checked> Malé písmená</label>
+            <label><input type="checkbox" id="upper" checked> Velké písmená</label>
+            <label><input type="checkbox" id="numbers" checked> Čísla</label>
+            <label><input type="checkbox" id="symbols" checked> Špeciálne znaky</label>
+        </div>
+        <button onclick="generatePassword()">Vygenerovať</button>
+        <input type="text" id="output" readonly>
+        <button onclick="copyPassword()">Kopírovať</button>
+    </div>
+</body>
+
+<footer>
+    <p>© 2026 Generátor hesiel boha</p>
+</footer>
+</html>
